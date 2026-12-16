@@ -2,6 +2,8 @@
 
 # LightSift
 
+[![CI](https://github.com/Abdallah-scout/lightsift/actions/workflows/ci.yml/badge.svg)](https://github.com/Abdallah-scout/lightsift/actions/workflows/ci.yml)
+
 Sort a large photo shoot on your own computer. LightSift finds blurred and badly exposed photos, groups similar shots,
 and lets you search by description. Photos are never uploaded, changed or deleted.
 
@@ -55,7 +57,8 @@ measure flagged 7%. [All benchmarks](docs/BENCHMARKS.md)
 - A sharp background hides a blurred face, because the sharpest part of the frame counts.
 - Black-and-white copies are recognised as duplicates only about half of the time.
 - Search works in English and shares the biases of its training data (LAION-2B). Subject labels are guesses.
-- Tested on Windows with a processor only. GPU support is in the code but has not been tested.
+- Used by hand on Windows only. The automated tests also pass on Linux and macOS.
+- GPU support is in the code but has not been tested.
 
 ## Next
 
