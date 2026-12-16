@@ -169,7 +169,7 @@ class Library:
         for r in rows:
             r["flags"] = quality.flags(r["measures"])
         best: dict[int, dict[str, Any]] = {}
-        for r in rows:  # suggestion inside a group: no warnings first, then sharpest, then largest
+        for r in rows:  # suggestion inside a group: see _keep_order
             g = r["dup_group"]
             if g is not None and (g not in best or _keep_order(r) > _keep_order(best[g])):
                 best[g] = r
@@ -178,8 +178,10 @@ class Library:
         return rows
 
 
-def _keep_order(r: dict[str, Any]) -> tuple[int, float, int]:
-    return -len(r["flags"]), round(r["measures"]["focus"], 2), r["width"] * r["height"]
+def _keep_order(r: dict[str, Any]) -> tuple[int, int, float]:
+    """No warnings first, then resolution, then focus. Versions without a "soft" warning differ in focus by less than
+    the measure can tell apart, so a small crop must not beat the full-size original on that."""
+    return -len(r["flags"]), r["width"] * r["height"], r["measures"]["focus"]
 
 
 def find_photos(folder: Path) -> Iterator[Path]:

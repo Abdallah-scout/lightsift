@@ -1,4 +1,4 @@
-import { useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
+import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
 import { FLAG_TEXT, imageUrl, type Photo } from './api';
 import { layoutRows, verticalNeighbour, visibleRows, type Section } from './layout';
 import { Pencil } from './Pencil';
@@ -54,6 +54,13 @@ export function Sheet({ ref, sections, current, onSelect, onOpen }: Props) {
     }),
     [rows],
   );
+
+  // Keyboard focus follows the selected photo, but is never taken from another part of the page.
+  useEffect(() => {
+    if (document.activeElement?.classList.contains('frame')) {
+      box.current?.querySelector<HTMLElement>('.frame[aria-current=true]')?.focus({ preventScroll: true });
+    }
+  }, [current, view.top]);
 
   return (
     <div className="sheet" ref={box}>

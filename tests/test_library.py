@@ -36,8 +36,12 @@ def test_scan_results(lib: Library, photos: Path):
 
 
 def test_one_suggestion_per_group(lib: Library, photos: Path):
+    save(scene(1).resize((450, 300)), photos / "a_tiny.jpg")
     lib.scan(photos)
-    assert sum(r["suggested"] for r in lib.photos()) == 1
+    tiny = next(r for r in lib.photos() if r["path"].endswith("a_tiny.jpg"))
+    chosen = [r for r in lib.photos() if r["suggested"]]
+    assert len(chosen) == 1 and chosen[0]["dup_group"] == tiny["dup_group"]
+    assert chosen[0]["width"] == 900  # never the small copy
 
 
 def test_gps_position_is_never_stored(lib: Library, photos: Path):

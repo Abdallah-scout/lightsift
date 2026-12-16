@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from PIL import Image
 
 from lightsift import cli, embed, export
 from lightsift.api import create_app
@@ -35,6 +36,10 @@ def test_photos_and_images(scanned: TestClient):
     r = scanned.get(f"/api/photos/{rows[0]['id']}/image")
     assert r.status_code == 200 and r.content[:2] == b"\xff\xd8"
     assert b"Exif" not in r.content  # previews carry no metadata, so no position either
+    for size, limit in ((480, 480), (1600, 900)):  # the sizes the interface asks for; small photos are not enlarged
+        big = scanned.get(f"/api/photos/{rows[0]['id']}/image?size={size}")
+        assert big.status_code == 200 and max(Image.open(io.BytesIO(big.content)).size) <= limit
+    assert scanned.get(f"/api/photos/{rows[0]['id']}/image?size=99999").status_code == 422
     assert scanned.get("/api/photos/999/image").status_code == 404
 
 

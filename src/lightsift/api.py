@@ -11,6 +11,7 @@ import io
 import threading
 from collections import OrderedDict
 from dataclasses import asdict
+from enum import IntEnum
 from pathlib import Path
 from typing import Any, Literal
 
@@ -26,6 +27,13 @@ from .imaging import UnreadableImage, load
 from .library import Library
 
 WEB = Path(__file__).parent / "web"
+
+
+class PreviewSize(IntEnum):
+    """Fixed sizes keep the cache small. (A Literal[480, 1600] would reject the query text "480".)"""
+
+    grid = 480
+    loupe = 1600
 
 
 class ScanBody(BaseModel):
@@ -129,7 +137,7 @@ def create_app(lib: Library, allowed_hosts: tuple[str, ...] = ("127.0.0.1", "loc
         return lib.similar(photo_id, max(1, min(limit, 500)))
 
     @app.get("/api/photos/{photo_id}/image")
-    def image(photo_id: int, size: Literal[480, 1600] = 480) -> Response:
+    def image(photo_id: int, size: PreviewSize = PreviewSize.grid) -> Response:
         path = lib.store.photo_path(photo_id)
         if path is None:
             raise HTTPException(404, "Unknown photo.")

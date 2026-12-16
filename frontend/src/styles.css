@@ -91,6 +91,8 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .frame[data-mark='reject'] img { opacity: .35; }
 .frame[aria-current='true'] .neg { outline: 3px solid var(--print); outline-offset: 2px; }
+.frame:focus-visible { outline: none; }
+.frame:focus-visible .neg { outline: 3px solid var(--print); outline-offset: 2px; }
 .edge { color: var(--print); font-size: 16px; font-weight: 500; }
 .frame .edge { display: flex; justify-content: space-between; gap: 8px; line-height: 26px; }
 .frame .edge i { font-style: normal; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -136,6 +138,8 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 }
 @media (max-width: 720px) {
   .bar { flex-wrap: wrap; gap: 10px; }
+  .bar .actions { margin-left: 0; width: 100%; }
+  .bar select { flex: 1; min-width: 0; }
   .bar input { order: 3; flex-basis: 100%; max-width: none; }
   .work { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .rail { display: flex; gap: 16px; padding: 8px 12px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
