@@ -1,0 +1,32 @@
+{
+ "machine": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD, 6 cores, Windows",
+ "scan": {
+  "photos": 204,
+  "photos_per_s": 26.3,
+  "rescan_s": 0.34,
+  "peak_memory_mb": 721,
+  "search_ms_median": 16.2
+ },
+ "index_simulated": [
+  {
+   "vectors": 10000,
+   "ms_median": 1.0
+  },
+  {
+   "vectors": 100000,
+   "ms_median": 8.8
+  }
+ ],
+ "duplicates": {
+  "photos": 204,
+  "pair_precision": 0.9756,
+  "pair_recall": 0.7967,
+  "found_by_kind": {
+   "half size": 1.0,
+   "JPEG quality 35": 0.995,
+   "brighter x1.3": 1.0,
+   "crop 4% per side": 0.907,
+   "black and white": 0.475
+  }
+ }
+}

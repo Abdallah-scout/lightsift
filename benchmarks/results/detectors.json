@@ -1,0 +1,146 @@
+{
+ "photos": 204,
+ "tuning": 95,
+ "test": 109,
+ "detectors": {
+  "soft": {
+   "laplacian_variance": {
+    "auc": 0.8411,
+    "threshold": 116.8107,
+    "precision": 0.6447,
+    "recall": 0.9156,
+    "flagged_by_kind": {
+     "original": 0.11,
+     "shallow focus": 0.624,
+     "defocus 3 px": 0.835,
+     "defocus 5 px": 1.0,
+     "defocus 9 px": 1.0,
+     "shake 13 px": 0.752,
+     "shake 25 px": 0.991,
+     "-3 EV": 0.67,
+     "-4 EV": 0.936,
+     "+2 EV": 0.092,
+     "+3 EV": 0.092
+    }
+   },
+   "laplacian_best_tiles": {
+    "auc": 0.8805,
+    "threshold": 550.9793,
+    "precision": 0.6848,
+    "recall": 0.9688,
+    "flagged_by_kind": {
+     "original": 0.073,
+     "shallow focus": 0.156,
+     "defocus 3 px": 0.972,
+     "defocus 5 px": 1.0,
+     "defocus 9 px": 1.0,
+     "shake 13 px": 0.881,
+     "shake 25 px": 0.991,
+     "-3 EV": 0.927,
+     "-4 EV": 0.991,
+     "+2 EV": 0.037,
+     "+3 EV": 0.046
+    }
+   },
+   "focus": {
+    "auc": 0.9886,
+    "threshold": 0.503,
+    "precision": 0.9497,
+    "recall": 0.9358,
+    "flagged_by_kind": {
+     "original": 0.028,
+     "shallow focus": 0.073,
+     "defocus 3 px": 0.752,
+     "defocus 5 px": 0.991,
+     "defocus 9 px": 1.0,
+     "shake 13 px": 0.963,
+     "shake 25 px": 0.972,
+     "-3 EV": 0.037,
+     "-4 EV": 0.028,
+     "+2 EV": 0.037,
+     "+3 EV": 0.046
+    }
+   }
+  },
+  "dark": {
+   "value_p50": {
+    "auc": 0.9499,
+    "threshold": 77.0,
+    "precision": 0.7518,
+    "recall": 0.9587,
+    "flagged_by_kind": {
+     "original": 0.11,
+     "shallow focus": 0.083,
+     "defocus 3 px": 0.101,
+     "defocus 5 px": 0.083,
+     "defocus 9 px": 0.083,
+     "shake 13 px": 0.092,
+     "shake 25 px": 0.083,
+     "-3 EV": 0.917,
+     "-4 EV": 1.0,
+     "+2 EV": 0.046,
+     "+3 EV": 0.037
+    }
+   },
+   "value_p75": {
+    "auc": 0.9816,
+    "threshold": 84.0,
+    "precision": 0.8919,
+    "recall": 0.9083,
+    "flagged_by_kind": {
+     "original": 0.055,
+     "shallow focus": 0.028,
+     "defocus 3 px": 0.028,
+     "defocus 5 px": 0.028,
+     "defocus 9 px": 0.028,
+     "shake 13 px": 0.028,
+     "shake 25 px": 0.028,
+     "-3 EV": 0.817,
+     "-4 EV": 1.0,
+     "+2 EV": 0.009,
+     "+3 EV": 0.009
+    }
+   }
+  },
+  "bright": {
+   "clip_high": {
+    "auc": 0.9887,
+    "threshold": 0.0202,
+    "precision": 0.995,
+    "recall": 0.922,
+    "flagged_by_kind": {
+     "original": 0.009,
+     "shallow focus": 0.0,
+     "defocus 3 px": 0.0,
+     "defocus 5 px": 0.0,
+     "defocus 9 px": 0.0,
+     "shake 13 px": 0.0,
+     "shake 25 px": 0.0,
+     "-3 EV": 0.0,
+     "-4 EV": 0.0,
+     "+2 EV": 0.89,
+     "+3 EV": 0.954
+    }
+   },
+   "value_p25": {
+    "auc": 0.853,
+    "threshold": 166.5,
+    "precision": 0.7236,
+    "recall": 0.6606,
+    "flagged_by_kind": {
+     "original": 0.064,
+     "shallow focus": 0.073,
+     "defocus 3 px": 0.073,
+     "defocus 5 px": 0.073,
+     "defocus 9 px": 0.073,
+     "shake 13 px": 0.073,
+     "shake 25 px": 0.073,
+     "-3 EV": 0.0,
+     "-4 EV": 0.0,
+     "+2 EV": 0.532,
+     "+3 EV": 0.789
+    }
+   }
+  }
+ }
+}

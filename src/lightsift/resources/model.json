@@ -1,0 +1,18 @@
+{
+ "model": "OpenCLIP ViT-B/32, laion2b_s34b_b79k",
+ "license": "MIT",
+ "quantization": "dynamic int8, per channel, 7-bit weights; see docs/QUANTIZATION.md",
+ "base_url": "https://github.com/Abdallah-scout/lightsift/releases/download/model-v1/",
+ "files": {
+  "image": {
+   "name": "clip-vit-b32-laion2b-image-int8.onnx",
+   "bytes": 96171396,
+   "sha256": "4ce61a98f5e221169dd2140e88e9dc3d4bf1f06af7f4f70bd00ae7a234b42356"
+  },
+  "text": {
+   "name": "clip-vit-b32-laion2b-text-int8.onnx",
+   "bytes": 70940696,
+   "sha256": "c015eb162e6e7a9eba3768e315e292d91d64ce6bfec81088c9b258f14db26aa6"
+  }
+ }
+}
