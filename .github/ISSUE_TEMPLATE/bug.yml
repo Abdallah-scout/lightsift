@@ -1,0 +1,14 @@
+name: Bug
+description: Something does not work
+body:
+  - type: textarea
+    attributes: { label: What happened and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Version and system", placeholder: "lightsift --version, Windows 11, Python 3.13" }
+    validations: { required: true }
+  - type: markdown
+    attributes: { value: "Please do not attach private photos or files with GPS data." }

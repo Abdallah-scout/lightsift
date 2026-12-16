@@ -4,7 +4,7 @@ export type Flag = 'soft' | 'dark' | 'bright';
 export interface Photo {
   id: number; name: string; path: string; folder: string; size: number; width: number; height: number;
   camera: string | null; lens: string | null; taken_at: string | null;
-  iso: number | null; shutter: number | null; aperture: number | null; focal: number | null; has_gps: number;
+  iso: number | null; shutter: number | null; aperture: number | null; focal: number | null; has_gps: number | null;
   measures: { focus: number; value_p75: number; clip_high: number };
   limits: { focus: number; value_p75: number; clip_high: number };
   flags: Flag[]; shoot: number | null; dup_group: number | null; category: string | null; suggested: boolean; mark: Mark;

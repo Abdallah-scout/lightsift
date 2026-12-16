@@ -40,6 +40,7 @@ export function Inspector({ photo: p, group, onMark, onSimilar, onSelect, onOpen
     ['Taken', p.taken_at && p.taken_at.replace('T', ' ')],
     ['Camera', p.camera],
     ['Lens', p.lens],
+    ['Location', p.has_gps === null && 'The header of this file could not be read. It may contain a GPS position.'],
     ['Location', p.has_gps === 1 && 'This file contains its GPS position. Remove it before you share the photo.'],
   ];
   return (

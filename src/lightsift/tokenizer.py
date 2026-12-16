@@ -1,7 +1,7 @@
 """CLIP byte-pair-encoding tokenizer without PyTorch (numpy output).
 
 Port of open_clip's SimpleTokenizer (MIT licence, originally OpenAI CLIP, MIT) with the default
-"lower" cleaning. Produces exactly the same token ids; tests/test_tokenizer.py pins known ids.
+"lower" cleaning. Produces exactly the same token ids; tests/test_measures.py pins known ids.
 """
 
 from __future__ import annotations

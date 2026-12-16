@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from conftest import save, scene
+from lightsift import library
 from lightsift.library import Library, find_photos, split_shoots
 
 
@@ -57,7 +58,7 @@ def test_second_scan_only_reads_changes(lib: Library, photos: Path):
     save(scene(9), photos / "new.jpg")
     (photos / "b.jpg").unlink()
     p = lib.scan(photos)
-    assert (p.done, p.skipped) == (1, 4)
+    assert (p.done, p.skipped) == (2, 3)  # the new photo, and broken.jpg gets another try
     assert not any(r["path"].endswith("b.jpg") for r in lib.photos())
 
 
@@ -122,3 +123,12 @@ def test_index_matches_database_order(lib: Library, photos: Path):
     a = lib.photos()[0]["id"]
     assert fresh.similar(a) == lib.similar(a)
     assert np.isclose(fresh.similar(a)[0][1], 1.0, atol=1e-3)
+
+
+def test_unreadable_files_are_tried_again(lib: Library, photos: Path, monkeypatch):
+    lib.scan(photos)
+    assert [Path(e["path"]).name for e in lib.store.errors()] == ["broken.jpg"]
+    real = library.load
+    monkeypatch.setattr(library, "load", lambda p: real(photos / "b.jpg" if p.name == "broken.jpg" else p))
+    p = lib.scan(photos)  # the file itself did not change: for example RAW support was installed since
+    assert (p.total, p.errors, lib.store.errors()) == (1, 0, [])

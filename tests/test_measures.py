@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import io
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import rawpy
 from PIL import Image, ImageEnhance, ImageFilter
 
 from conftest import save, scene
@@ -123,6 +126,56 @@ def test_broken_raw_is_reported(tmp_path: Path):
     (tmp_path / "x.cr3").write_bytes(b"nope" * 100)
     with pytest.raises(imaging.UnreadableImage):
         imaging.load(tmp_path / "x.cr3")
+
+
+class FakeRaw:
+    """Stands in for LibRaw, so no camera files are needed. docs/RAW.md lists the real files this was tried on."""
+
+    lens = None
+    sizes = SimpleNamespace(crop_width=3000, crop_height=2000, width=3040, height=2040, flip=6)
+
+    def __init__(self, preview: bytes | None):
+        self.preview = preview
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_: object):
+        return None
+
+    def extract_thumb(self):
+        if self.preview is None:
+            raise rawpy.LibRawNoThumbnailError
+        return SimpleNamespace(format=rawpy.ThumbFormat.JPEG, data=self.preview)
+
+    def postprocess(self, **_: object):
+        return np.asarray(scene(1, (1000, 1500)))
+
+
+@pytest.mark.parametrize(("preview", "developed"), [((1500, 1000), False), ((160, 100), True), (None, True)])
+def test_raw_is_developed_only_without_a_usable_preview(tmp_path: Path, monkeypatch, preview, developed):
+    exif = Image.Exif()
+    exif[0x010F], exif[0x0110], exif[0x0112] = "Canon", "Canon EOS 90D", 6
+    buf = io.BytesIO()
+    scene(2, preview or (900, 600)).save(buf, "JPEG" if preview else "TIFF", exif=exif)
+    monkeypatch.setattr(rawpy, "imread", lambda _: FakeRaw(buf.getvalue() if preview else None))
+    (tmp_path / "x.dng").write_bytes(buf.getvalue())
+
+    p = imaging.load(tmp_path / "x.dng")
+    assert (p.width, p.height) == (2000, 3000)  # the photo, not the preview
+    assert p.rgb.shape[:2] == (1024, 683)  # upright in every case
+    assert p.meta["camera"] == "EOS 90D"  # the same name as in a JPEG from the same camera
+    expected = scene(1, (1000, 1500)) if developed else scene(2, preview).transpose(Image.Transpose.ROTATE_270)
+    diff = np.abs(p.rgb.astype(int) - np.asarray(expected.resize((683, 1024), Image.Resampling.LANCZOS)).astype(int))
+    assert diff.mean() < 8
+
+
+def test_raw_with_unreadable_header_is_still_developed(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(rawpy, "imread", lambda _: FakeRaw(None))
+    (tmp_path / "x.cr3").write_bytes(b"a header Pillow does not know")
+    p = imaging.load(tmp_path / "x.cr3")
+    assert (p.width, p.height) == (2000, 3000) and p.rgb.shape[:2] == (1024, 683)
+    assert p.meta["has_gps"] is None  # unknown is not the same as "no"
 
 
 def test_tokenizer_known_ids():

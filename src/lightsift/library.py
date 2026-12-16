@@ -116,7 +116,7 @@ class Library:
         if good:
             for r, e in zip(good, self.embedder.images([r.pop("rgb") for r in good]), strict=True):
                 r["embedding"] = e.tobytes()
-        for r in batch:
+        for r in good:  # a file that failed stays without a model, so the next scan tries it again
             r["model"] = self.embedder.name
 
     # ---- grouping ----------------------------------------------------------------------------------------------

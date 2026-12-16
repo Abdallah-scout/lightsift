@@ -73,7 +73,9 @@ class Previews:
 
 
 def create_app(lib: Library, allowed_hosts: tuple[str, ...] = ("127.0.0.1", "localhost")) -> FastAPI:
-    app = FastAPI(title="LightSift", version=__version__, docs_url="/api/docs", openapi_url="/api/openapi.json")
+    app = FastAPI(
+        title="LightSift", version=__version__, docs_url=None, redoc_url=None, openapi_url="/api/openapi.json"
+    )
     previews = Previews()
 
     @app.middleware("http")
