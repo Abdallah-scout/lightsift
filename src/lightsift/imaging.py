@@ -61,8 +61,9 @@ def _read_raw(data: bytes, size: int) -> _Raw:
             try:
                 thumb = raw.extract_thumb()
                 if thumb.format == rawpy.ThumbFormat.JPEG:
-                    with Image.open(io.BytesIO(thumb.data)) as im:
-                        source, longest = bytes(thumb.data), max(im.size)
+                    preview = bytes(thumb.data)
+                    with Image.open(io.BytesIO(preview)) as im:
+                        source, longest = preview, max(im.size)
             except (rawpy.LibRawNoThumbnailError, rawpy.LibRawUnsupportedThumbnailError):
                 pass
             # Some phone DNGs hold a 160 px thumbnail or nothing. Sharpness measured on that would be meaningless.
